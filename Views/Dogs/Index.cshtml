@@ -1,0 +1,33 @@
+﻿@model List<EjemploOnlineMVC.Models.DogBreed>
+
+<div class="container text-center">
+    <h1 class="m-4">Razas de Perros</h1>
+
+    <div class="row">
+        @foreach (var dog in Model)
+        {
+            <div class="col-md-4 mb-3">
+                <div class="card p-3 shadow">
+                    <h5>@dog.Name</h5>
+
+                    <a asp-action="Details"
+                           asp-route-id="@dog.Id"
+                           class="btn btn-primary mt-2">
+                        Ver Detalles
+                    </a>
+                </div>
+            </div>
+        }
+    </div>
+
+    <div class="mt-4">
+        @for (int i = 1; i <= ViewBag.TotalPages; i++)
+        {
+            <a asp-action="Index"
+                   asp-route-page="@i"
+                   class="btn @(i == ViewBag.CurrentPage ? "btn-dark" : "btn-outline-dark") m-1">
+                @i
+            </a>
+        }
+    </div>
+</div>
